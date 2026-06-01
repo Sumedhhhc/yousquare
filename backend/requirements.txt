@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+httpx
+motor
+pydantic
+passlib[bcrypt]
+python-socketio
