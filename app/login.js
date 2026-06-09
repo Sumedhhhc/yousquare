@@ -1,10 +1,8 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import API from './services/api';
 
-export default function LoginPage(){
-  const router = useRouter();
+export default function LoginPage({ navigation }){
   const [email,setEmail] = useState('');
   const [password,setPassword] = useState('');
   const [loading,setLoading] = useState(false);
@@ -14,7 +12,7 @@ export default function LoginPage(){
     try{
       const res = await API.post('/login',{ email, password, name: '' });
       const user = res.data;
-      router.replace({ pathname: '/home', params: { userId: user.id, name: user.name } });
+      navigation.replace('Home', { userId: user.id, name: user.name });
     }catch(e){
       console.warn(e);
       alert('Login failed');
@@ -29,7 +27,7 @@ export default function LoginPage(){
       <TouchableOpacity style={styles.button} onPress={onLogin}>
         <Text style={styles.buttonText}>{loading ? 'Signing in...' : 'Sign In'}</Text>
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => router.push('/register')}>
+      <TouchableOpacity onPress={() => navigation.navigate('Register')}>
         <Text style={styles.link}>Create account</Text>
       </TouchableOpacity>
     </View>

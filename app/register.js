@@ -1,19 +1,19 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import API from './services/api';
 
-export default function RegisterPage(){
-  const router = useRouter();
+export default function RegisterPage({ navigation }){
   const [email,setEmail] = useState('');
   const [password,setPassword] = useState('');
   const [name,setName] = useState('');
+  const [confirm,setConfirm] = useState('');
 
   const onRegister = async ()=>{
+    if(password !== confirm){ alert('Passwords must match'); return; }
     try{
       const res = await API.post('/register',{ email, password, name });
       const user = res.data;
-      router.replace({ pathname: '/personality', params: { userId: user.id } });
+      navigation.replace('Home', { userId: user.id, name: user.name });
     }catch(e){ console.warn(e); alert('Register failed'); }
   };
 
@@ -23,6 +23,7 @@ export default function RegisterPage(){
       <TextInput placeholder="Name" style={styles.input} value={name} onChangeText={setName} />
       <TextInput placeholder="Email" style={styles.input} value={email} onChangeText={setEmail} />
       <TextInput placeholder="Password" secureTextEntry style={styles.input} value={password} onChangeText={setPassword} />
+      <TextInput placeholder="Confirm Password" secureTextEntry style={styles.input} value={confirm} onChangeText={setConfirm} />
       <TouchableOpacity style={styles.button} onPress={onRegister}>
         <Text style={styles.buttonText}>Sign Up</Text>
       </TouchableOpacity>

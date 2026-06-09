@@ -18,5 +18,16 @@ async def post_message(m: dict):
 
 @router.get("/messages/{conversation_id}")
 async def get_messages(conversation_id: str):
+    print('[MESSAGES] GET conversation_id=', conversation_id)
+    mongo_q = {"conversation_id": conversation_id}
+    print('[MESSAGES] mongo query=', mongo_q)
+    cursor = db.messages.find(mongo_q).sort('timestamp', -1)
+    docs = []
+    async for d in cursor:
+        docs.append(d)
+    print('[MESSAGES] found count=', len(docs))
+    if len(docs) > 0:
+        print('[MESSAGES] first doc=', docs[0])
+    # reuse get_conversation_history behavior (it returns reversed list)
     msgs = await get_conversation_history(conversation_id)
     return msgs

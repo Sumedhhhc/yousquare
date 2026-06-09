@@ -6,23 +6,36 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
     name: str
+    gender: Optional[str] = None
 
 class UserOut(BaseModel):
     id: str
     email: EmailStr
     name: str
+    gender: Optional[str] = None
 
 class PersonalityCreate(BaseModel):
     user_id: str
-    kindness: int = Field(ge=0, le=10)
-    humor: int = Field(ge=0, le=10)
-    confidence: int = Field(ge=0, le=10)
-    professionalism: int = Field(ge=0, le=10)
-    aggression: int = Field(ge=0, le=10)
-    friendliness: int = Field(ge=0, le=10)
+    kindness: int = Field(ge=1, le=10)
+    patience: int = Field(ge=1, le=10)
+    humor: int = Field(ge=1, le=10)
+    sarcasm: int = Field(ge=1, le=10)
+    formality: int = Field(ge=1, le=10)
+    confidence: int = Field(ge=1, le=10)
+    helpfulness: int = Field(ge=1, le=10)
+    anger: int = Field(ge=1, le=10)
+
+    communication_style: Optional[str] = None
+    decision_style: Optional[str] = None
+
+    bio: Optional[str] = None
+    goals: Optional[str] = None
+    clone_instructions: Optional[str] = None
 
 class PersonalityOut(PersonalityCreate):
     id: str
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
 
 class ContactCreate(BaseModel):
     user_id: str

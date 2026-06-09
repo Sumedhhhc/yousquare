@@ -4,9 +4,20 @@ from bson import ObjectId
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-async def create_user(email: str, password: str, name: str):
+async def create_user(email: str, password: str, name: str, gender: str = None):
+    # Debug: print the value and type received for password to diagnose incorrect payloads
+    try:
+        print(f"DEBUG create_user: password type={type(password)}, repr={repr(password)}")
+    except Exception:
+        # Safe fallback if repr() fails
+        print("DEBUG create_user: password (repr failed)")
+
+    if not isinstance(password, str):
+        # Provide a clear error instead of attempting to hash a non-string
+        raise TypeError(f"Password must be a string, got {type(password)}")
+
     password_hash = pwd_context.hash(password)
-    user = {"email": email, "password_hash": password_hash, "name": name, "ai_enabled": False}
+    user = {"email": email, "password_hash": password_hash, "name": name, "gender": gender, "ai_enabled": False}
     res = await db.users.insert_one(user)
     user["_id"] = res.inserted_id
     return user
